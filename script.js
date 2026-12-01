@@ -1987,12 +1987,43 @@ function renderujZadanieOtwarte(pytanie, odpowiedziDiv) {
             seriaBlednych += 1;
             seriaPoprawnych = 0;
             poziomAdaptacyjny = Math.max(1, poziomAdaptacyjny - 1);
-            status.textContent = "Niepoprawna odpowiedź. To pytanie nie zalicza się do postępu — losujemy kolejne z zapasu.";
+            status.textContent = "Niepoprawna odpowiedź.";
             status.className = "zadanie-otwarte-status blad";
             pole.disabled = true;
             przycisk.disabled = true;
-            window.setTimeout(() => showQuestion(), 650);
+            pokazWyjasnienieBlednejOdpowiedzi(pytanie, odpowiedziDiv);
         }
+    });
+}
+
+function pokazWyjasnienieBlednejOdpowiedzi(pytanie, odpowiedziDiv) {
+    const stare = document.getElementById("wyjasnienie-odpowiedzi");
+    if (stare) stare.remove();
+
+    const odpowiedzPoprawna = typZadania(pytanie) === "otwarte"
+        ? escapeHtml(pytanie.odpowiedz || "")
+        : escapeHtml(pytanie.odpowiedzi?.[pytanie.prawidlowa] || "");
+    const wyjasnienie = escapeHtml(wygenerujWyjasnienieOdpowiedzi(pytanie));
+    const wzor = formatujWzor(pytanie.wzor);
+
+    const box = document.createElement("div");
+    box.id = "wyjasnienie-odpowiedzi";
+    box.className = "wyjasnienie-odpowiedzi wyjasnienie-blednej-odpowiedzi";
+    box.innerHTML = `
+        <div class="wyjasnienie-tytul">Warto to wiedzieć — sprawdź wyjaśnienie</div>
+        <div class="wyjasnienie-poprawna"><strong>Poprawna odpowiedź:</strong> ${odpowiedzPoprawna}</div>
+        ${wzor ? `<div class="wyjasnienie-wzor">${wzor}</div>` : ""}
+        <div class="wyjasnienie-rozwiazanie">
+            <strong>Dlaczego ta odpowiedź jest poprawna?</strong>
+            <p>${wyjasnienie}</p>
+        </div>
+        <p class="informacja-blednej-odpowiedzi">To pytanie nie zwiększa postępu. Po zapoznaniu się z wyjaśnieniem przejdź do kolejnego pytania.</p>
+        <button type="button" class="przycisk-nastepnego-pytania" id="przycisk-nastepnego-pytania">Następne pytanie →</button>
+    `;
+    odpowiedziDiv.insertAdjacentElement("afterend", box);
+    document.getElementById("przycisk-nastepnego-pytania").addEventListener("click", () => {
+        // Nie zwiększamy aktualnaPytanieIndex: błędna odpowiedź nie zalicza pytania.
+        showQuestion();
     });
 }
 
@@ -2054,11 +2085,7 @@ function showQuestion() {
                         btn.style.borderColor = "#f44336";
                         btn.style.color = "white";
                         odpowiedziDiv.querySelectorAll("button.przycisk-odpowiedzi").forEach(odpowiedz => odpowiedz.disabled = true);
-                        const komunikat = document.createElement("p");
-                        komunikat.className = "informacja-blednej-odpowiedzi";
-                        komunikat.textContent = "Niepoprawna odpowiedź. To pytanie nie zalicza się do postępu — losujemy kolejne z zapasu.";
-                        odpowiedziDiv.appendChild(komunikat);
-                        window.setTimeout(() => showQuestion(), 650);
+                        pokazWyjasnienieBlednejOdpowiedzi(pytanie, odpowiedziDiv);
                     }
                 });
                 odpowiedziDiv.appendChild(btn);
