@@ -1778,7 +1778,10 @@ function startQuiz(pakiet, przyciskLekcji) {
     document.getElementById("temat-lekcji").textContent = pakiet[0].temat;
     // Uruchamiamy quiz z dokładnie tyloma pytaniami, ile jest w banku
     // dla wybranego poziomu. Nie ma minimum 10 ani limitu 12 pytań.
-    aktualnaLiczbaPytan = aktualnePytania.length;
+    // Quiz ma maksymalnie 10 zaliczanych pytań. Nadwyżka z banku pozostaje
+    // zapasem: błędna odpowiedź pobiera z niego nowe pytanie bez zwiększania postępu.
+    // Jeśli temat ma mniej niż 10 pytań, wykorzystujemy wszystkie dostępne.
+    aktualnaLiczbaPytan = Math.min(10, aktualnePytania.length);
     if (aktualnaLiczbaPytan === 0) {
         alert("Ten temat nie ma jeszcze pytań na wybranym poziomie.");
         return;
@@ -1984,9 +1987,11 @@ function renderujZadanieOtwarte(pytanie, odpowiedziDiv) {
             seriaBlednych += 1;
             seriaPoprawnych = 0;
             poziomAdaptacyjny = Math.max(1, poziomAdaptacyjny - 1);
-            status.textContent = "To jeszcze nie jest poprawna odpowiedź. Sprawdź jednostki, znak i kolejne kroki rozwiązania.";
+            status.textContent = "Niepoprawna odpowiedź. To pytanie nie zalicza się do postępu — losujemy kolejne z zapasu.";
             status.className = "zadanie-otwarte-status blad";
-            pole.focus();
+            pole.disabled = true;
+            przycisk.disabled = true;
+            window.setTimeout(() => showQuestion(), 650);
         }
     });
 }
@@ -1996,7 +2001,14 @@ function showQuestion() {
     if (stareWyjasnienie) stareWyjasnienie.remove();
     if (aktualnaPytanieIndex < aktualnaLiczbaPytan) {
         const dostepnePytania = aktualnePytania.filter(pytanie => !pokazanePytania.includes(pytanie));
-        const pytanie = dostepnePytania.sort((pierwsze, drugie) => Math.abs(pierwsze.poziom - poziomAdaptacyjny) - Math.abs(drugie.poziom - poziomAdaptacyjny))[0];
+        let pytanie = dostepnePytania.sort((pierwsze, drugie) => Math.abs(pierwsze.poziom - poziomAdaptacyjny) - Math.abs(drugie.poziom - poziomAdaptacyjny))[0];
+        // Gdy bank nie ma już wolnych pytań zapasowych, wracamy do wcześniej
+        // pominiętego pytania zamiast kończyć quiz lub wyświetlać pusty ekran.
+        if (!pytanie) {
+            pytanie = aktualnePytania.find(element => pokazanePytania.includes(element));
+            if (pytanie) pokazanePytania = pokazanePytania.filter(element => element !== pytanie);
+        }
+        if (!pytanie) { endQuiz(); return; }
         aktualnePytanie = pytanie;
         pokazanePytania.push(pytanie);
         const polePytania = document.getElementById("quiz-pytanie");
@@ -2041,6 +2053,12 @@ function showQuestion() {
                         btn.style.background = "#f44336";
                         btn.style.borderColor = "#f44336";
                         btn.style.color = "white";
+                        odpowiedziDiv.querySelectorAll("button.przycisk-odpowiedzi").forEach(odpowiedz => odpowiedz.disabled = true);
+                        const komunikat = document.createElement("p");
+                        komunikat.className = "informacja-blednej-odpowiedzi";
+                        komunikat.textContent = "Niepoprawna odpowiedź. To pytanie nie zalicza się do postępu — losujemy kolejne z zapasu.";
+                        odpowiedziDiv.appendChild(komunikat);
+                        window.setTimeout(() => showQuestion(), 650);
                     }
                 });
                 odpowiedziDiv.appendChild(btn);

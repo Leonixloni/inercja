@@ -2098,3 +2098,24 @@ html[data-motyw="ciemny"] .etykieta-maturalna {
 }
 .zadanie-otwarte-status.sukces { color: #1f7a45; }
 .zadanie-otwarte-status.blad { color: #b42318; }
+
+
+/* Akcent nagłówka wyboru działu */
+#ekran-dialow > h1 {
+    color: #8060d8;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    text-shadow: 0 2px 14px rgba(128, 96, 216, 0.13);
+}
+
+/* Czytelny komunikat przy wymianie pytania po błędnej odpowiedzi */
+.informacja-blednej-odpowiedzi {
+    margin: 14px 0 4px;
+    padding: 12px 16px;
+    border: 1px solid rgba(220, 70, 90, 0.22);
+    border-radius: 12px;
+    background: rgba(220, 70, 90, 0.07);
+    color: #b43e50;
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
