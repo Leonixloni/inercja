@@ -177,7 +177,7 @@ const baza = {
                             ],
                             "prawidlowa": 1,
                             "poziom": 1,
-                            "wskazowka": Pomyśl o tym, czy bez spojrzenia przez okno zawsze jesteś w stanie stwierdzić, czy winda lub pociąg się porusza. Zastanów się, czy potrzebujesz jakiegoś punktu stałego, do którego możesz porównać swoje położenie.",
+                            "wskazowka": Pomyśl czy bez spojrzenia przez okno zawsze jesteś w stanie stwierdzić, czy winda lub pociąg się porusza. Zastanów się, czy potrzebujesz jakiegoś punktu stałego, do którego możesz porównać swoje położenie.",
                         
                             "wyjasnienie": "Aby stwierdzić, czy coś się rusza, musimy wybrać tzw. układ odniesienia (czyli inny obiekt, do którego się porównujemy).Przykład: Siedzisz w lecącym samolocie. Względem swojego plecaka leżącego na kolanach jesteś w spoczynku (nie zmieniasz położenia). Jednak względem lotniska, z którego wystartowałeś, jesteś w ruchu (oddalasz się z prędkością ok 800km/h. Ponieważ oba te stwierdzenia są prawdziwe w tym samym czasie, mówimy, że ruch jest względny."
                         },
