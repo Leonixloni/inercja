@@ -230,6 +230,21 @@
             </select>
         </div>
 
+        <div class="neo-ustawienia-dodatkowe" aria-label="Dodatkowe opcje interfejsu">
+            <div class="neo-opcja">
+                <div><strong>Kompaktowy układ</strong><small>Więcej tematów i kart na ekranie.</small></div>
+                <input id="neo-kompaktowy-uklad" type="checkbox" aria-label="Włącz kompaktowy układ">
+            </div>
+            <div class="neo-opcja">
+                <div><strong>Ogranicz animacje</strong><small>Spokojniejszy interfejs i mniej ruchu.</small></div>
+                <input id="neo-ogranicz-animacje" type="checkbox" aria-label="Ogranicz animacje">
+            </div>
+            <div class="neo-opcja">
+                <div><strong>Większy tekst</strong><small>Ułatwia czytanie pytań i treści.</small></div>
+                <input id="neo-wiekszy-tekst" type="checkbox" aria-label="Włącz większy tekst">
+            </div>
+        </div>
+
         <button type="button" id="zapisz-ustawienia-nauki">Zapisz ustawienia</button>
         <p id="status-ustawien-nauki" aria-live="polite"></p>
     </dialog>
@@ -400,6 +415,43 @@
     </dialog>
 
     <script type="module" src="script.js?v=20261008-level-bank-v2"></script>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const settings = [
+    ['neo-kompaktowy-uklad', 'neo-compact', 'neo-compact', 'true'],
+    ['neo-ogranicz-animacje', 'neo-motion', 'neo-motion', 'off'],
+    ['neo-wiekszy-tekst', 'neo-large-text', 'neo-large-text', 'true']
+  ];
+  function applySavedOptions() {
+    settings.forEach(([id, key, attr, value]) => {
+      const enabled = localStorage.getItem(key) === value;
+      root.dataset[attr] = enabled ? (key === 'neo-motion' ? 'off' : 'true') : (key === 'neo-motion' ? 'on' : 'false');
+      const input = document.getElementById(id);
+      if (input) input.checked = enabled;
+    });
+  }
+  function connectOptions() {
+    settings.forEach(([id, key, attr, value]) => {
+      const input = document.getElementById(id);
+      if (!input || input.dataset.neoBound) return;
+      input.dataset.neoBound = '1';
+      input.addEventListener('change', () => {
+        if (input.checked) localStorage.setItem(key, value);
+        else localStorage.removeItem(key);
+        applySavedOptions();
+      });
+    });
+  }
+  applySavedOptions();
+  document.addEventListener('DOMContentLoaded', connectOptions);
+  connectOptions();
+  const observer = new MutationObserver(connectOptions);
+  observer.observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+
 </body>
 
 </html>
