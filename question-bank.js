@@ -74,7 +74,7 @@ const baza = {
                             "prawidlowa": 0,
                             "poziom": 1,
                             "wzor": "s = s₁ + s₂",
-                            "wskazowka": "W zadaniu pytają nas o drogę jaką przebył samochód. Droga to całkowita długość toru, jaką pokonał samochód.",
+                            "wskazowka_false": "W zadaniu pytają nas o drogę jaką przebył samochód. Droga to całkowita długość toru, jaką pokonał samochód.",
                         
                             "wyjasnienie": "Droga to całkowita długość toru, jaką pokonał samochód. Po dodaniu 100m do 100m wychodzi nam 200m."
                         },
@@ -167,6 +167,19 @@ const baza = {
                             "wskazowka": "Wyobraź sobie, że stoisz na środku długiej drogi (to Twój punkt Start) 1. Robisz 3 duże kroki w lewo (na zachód).2. Odwracasz się i robisz 2 duże kroki w prawo (na wschód).Teraz spójrz pod nogi i zobacz, gdzie stoisz:Stoisz dokładnie 1 krok od miejsca, z którego zacząłeś.Ten 1 krok dzieli Cię od Startu – i to jest właśnie wartość (długość) Twojego przemieszczenia.",
                         
                             "wyjasnienie": "Przemieszczenie jeźdźca wynosi D⁢𝑥=𝑥F−𝑥0=−1kM (Przemieszczenie jest ujemne, ponieważ wschód uważamy za dodatni, a zachód za ujemny.)"
+                        },
+                          {
+                            "pytanie": "Czym jest ruch i dlaczego mówimy, że jest względny?",
+                            "odpowiedzi": [
+                                "Ruch to pokonywanie przestrzeni z określoną prędkością, a jego względność oznacza, że każde ciało we Wszechświecie porusza się z taką samą prędkością względem Ziemi.",
+                                "Ruch to zmiana położenia ciała względem wybranego układu odniesienia w czasie. Jest względny, ponieważ to samo ciało może być w ruchu względem jednego obiektu, a jednocześnie w spoczynku względem innego",
+                                "Ruch to proces zachodzący tylko wtedy, gdy na ciało działa siła. Jest względny, ponieważ zależy od masy poruszającego się obiektu oraz od oporu powietrza."
+                            ],
+                            "prawidlowa": 1,
+                            "poziom": 1,
+                            "wskazowka": Pomyśl o tym, czy bez spojrzenia przez okno zawsze jesteś w stanie stwierdzić, czy winda lub pociąg się porusza. Zastanów się, czy potrzebujesz jakiegoś punktu stałego, do którego możesz porównać swoje położenie.",
+                        
+                            "wyjasnienie": "Aby stwierdzić, czy coś się rusza, musimy wybrać tzw. układ odniesienia (czyli inny obiekt, do którego się porównujemy).Przykład: Siedzisz w lecącym samolocie. Względem swojego plecaka leżącego na kolanach jesteś w spoczynku (nie zmieniasz położenia). Jednak względem lotniska, z którego wystartowałeś, jesteś w ruchu (oddalasz się z prędkością ok 800km/h. Ponieważ oba te stwierdzenia są prawdziwe w tym samym czasie, mówimy, że ruch jest względny."
                         },
                     ]
                 },
